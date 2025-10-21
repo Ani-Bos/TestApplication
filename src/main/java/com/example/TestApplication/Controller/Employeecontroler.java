@@ -56,6 +56,9 @@ public class Employeecontroler   {
     public ResponseEntity<?>UpdateEmployee(@PathVariable("empID") long empID, @RequestBody EmployeeDTO employee){
         try{
             EmployeeEntity emp1 = employeerepository.findEmployeeById(empID);
+            if(!employeerepository.existsById(empID)){
+                return new ResponseEntity("Employee with this ID doesn't exist",HttpStatus.NOT_FOUND);
+            }
             emp1.setName(employee.getName());
             emp1.setEmail(employee.getEmail());
             emp1.setLocation(employee.getLocation());
@@ -70,7 +73,7 @@ public class Employeecontroler   {
     public ResponseEntity<?>deleteEmplyee(@PathVariable("empID") long empID){
         try{
             if (!employeerepository.existsById(empID)) {
-                return new ResponseEntity<>("Employee not found", HttpStatus.NOT_FOUND);
+                return new ResponseEntity("Employee not found", HttpStatus.NOT_FOUND);
             }
             employeerepository.deleteById(empID);
             return new ResponseEntity<>("Employee deleted successfully", HttpStatus.NO_CONTENT);

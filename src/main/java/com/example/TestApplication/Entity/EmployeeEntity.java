@@ -1,7 +1,10 @@
 package com.example.TestApplication.Entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.Data;
+
+import java.util.List;
 
 @Data
 @Entity
@@ -12,8 +15,17 @@ public class EmployeeEntity {
     private long id;
     private String name;
     private String email;
+    private String password;
     private String location;
 
+    // Groups created by this user
+    @OneToMany(mappedBy = "createdBy")
+    private List<GroupEntity> createdGroups;
+
+    // Groups this user belongs to (through join table)
+    @ManyToMany(mappedBy = "members")
+    @JsonBackReference
+    private List<GroupEntity> groupsBelongTo;
     public String getName() {
         return name;
     }
